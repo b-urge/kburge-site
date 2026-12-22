@@ -1,3 +1,4 @@
+import { Spotlight } from "@/components/Spotlight";
 import { WorkIndex } from "@/components/WorkIndex";
 
 export default function Home() {
@@ -8,6 +9,8 @@ export default function Home() {
         courses, documentation, and explainer videos.
       </h1>
 
+      <Spotlight />
+
       <section id="work" className="howto" aria-labelledby="howto-title">
         <h2 id="howto-title" className="mono">
           Browse my work samples below.
@@ -15,11 +18,11 @@ export default function Home() {
         <ol>
           <li>
             <span className="mono">1</span>
-            <span>Filter by type of work, or browse everything.</span>
+            <span>Filter by type or focus, or browse everything.</span>
           </li>
           <li>
             <span className="mono">2</span>
-            <span>Click a title to open the project.</span>
+            <span>Click a title to open it.</span>
           </li>
           <li>
             <span className="mono">3</span>
@@ -57,6 +60,11 @@ export default function Home() {
             Want to demo something, or just say hi? Email me at{" "}
             <a href="mailto:k@burge.world">k@burge.world</a>.
           </p>
+          <div className="elsewhere">
+            <span className="mono">Community</span>
+            <a href="https://luma.com/mia-hardware-meetup">Hardware Meetup Miami</a>
+            <a href="https://openmel.dev">Mel ambassador</a>
+          </div>
           <div className="elsewhere">
             <span className="mono">Elsewhere</span>
             <a href="https://github.com/b-urge/Blase-Plaza-Archives">Blase Plaza Archives</a>

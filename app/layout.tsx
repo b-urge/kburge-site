@@ -31,6 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </Link>
             <nav className="site-nav" aria-label="Main">
               <Link href="/#work">Work samples</Link>
+              <Link href="/speaking">Speaking</Link>
               <Link href="/#about">About</Link>
               <a href="https://www.linkedin.com/in/kburge/">LinkedIn</a>
               <a href="https://github.com/b-urge">GitHub</a>
