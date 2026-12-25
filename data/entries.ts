@@ -41,24 +41,6 @@ export const talks: Talk[] = [
     ],
   },
   {
-    slug: "ai-salon-agents-that-say-no",
-    title: "AI Agents That Say No",
-    event: "AI Salon Miami",
-    date: "2026-10-08",
-    role: "Speaker",
-    summary:
-      "A 30-minute talk with live demos of agents that refuse: budgets, tool gates, confirmation steps, replay, and revalidation.",
-    photo: { src: "/images/ai-salon-talk.jpg", alt: "Katherine Burge speaking at AI Salon Miami" },
-  },
-  {
-    slug: "startup-ole-women-in-tech",
-    title: "Women in Tech & Ecosystem Impact",
-    event: "Startup Ol\u00e9",
-    date: "2026-06-25",
-    role: "Panelist",
-    summary: "A panel on women in tech and their impact on the startup ecosystem.",
-  },
-  {
     slug: "vibe-code-zero-to-launch",
     title: "Vibe Code: Zero to Launch",
     event: "DeepStation",

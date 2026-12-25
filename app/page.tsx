@@ -22,22 +22,6 @@ const news: { date: string; text: React.ReactNode }[] = [
       </>
     ),
   },
-  {
-    date: "2026-10-08",
-    text: (
-      <>
-        Gave <Link href="/talks/ai-salon-agents-that-say-no">AI Agents That Say No</Link> at AI Salon Miami.
-      </>
-    ),
-  },
-  {
-    date: "2026-06-25",
-    text: (
-      <>
-        Joined the Women in Tech &amp; Ecosystem Impact panel at <Link href="/talks/startup-ole-women-in-tech">Startup Ol&eacute;</Link>.
-      </>
-    ),
-  },
 ];
 
 const short = (iso: string) =>
