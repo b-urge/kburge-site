@@ -19,6 +19,8 @@ export type Talk = {
   /** Projects or pieces shown in the talk. Use a project slug when it has a page. */
   featured?: { label: string; slug?: string }[];
   photo?: { src: string; alt: string };
+  /** Give the talk its own page and link to it from the home page. */
+  page?: boolean;
   /** Recap shown on the talk's own page, one paragraph per entry. Add it any time after the talk. */
   recap?: string[];
   /** More photos for the talk page. */
@@ -35,6 +37,7 @@ export const talks: Talk[] = [
     event: "Google DevFest",
     date: "2026-12-05",
     role: "Speaker",
+    page: true,
     summary:
       "Rebuilding historic visualizations as interactive web art, and a workflow for directing AI agents on creative work.",
     featured: [

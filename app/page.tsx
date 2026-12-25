@@ -18,7 +18,7 @@ const news: { date: string; text: React.ReactNode }[] = [
     date: "2026-12-05",
     text: (
       <>
-        Spoke at Google DevFest: <Link href="/talks/devfest-old-ideas-new-agents">Old Ideas, New Agents</Link>.
+        Spoke at Google DevFest: <Link href="/talks/devfest-old-ideas-new-agents">Old Ideas, New Agents</Link> (more coming soon).
       </>
     ),
   },
@@ -132,9 +132,7 @@ export default function Home() {
             {sortedTalks.map((t) => (
               <li key={t.slug} id={t.slug}>
                 <span className="date">{t.when ?? formatTalkDate(t.date)}</span>
-                <b>
-                  <Link href={`/talks/${t.slug}`}>{t.title}</Link>
-                </b>
+                <b>{t.page ? <Link href={`/talks/${t.slug}`}>{t.title}</Link> : t.title}</b>
                 <span className="where">
                   {t.role}, {t.event}
                 </span>

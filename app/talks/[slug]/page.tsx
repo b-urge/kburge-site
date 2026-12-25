@@ -6,8 +6,10 @@ import { projects } from "@/data/projects";
 
 type Props = { params: Promise<{ slug: string }> };
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
-  return talks.map((t) => ({ slug: t.slug }));
+  return talks.filter((t) => t.page).map((t) => ({ slug: t.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -19,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function TalkPage({ params }: Props) {
   const { slug } = await params;
-  const talk = talks.find((t) => t.slug === slug);
+  const talk = talks.find((t) => t.slug === slug && t.page);
   if (!talk) notFound();
   const upcoming = talk.date >= new Date().toISOString().slice(0, 10);
   const links = (
