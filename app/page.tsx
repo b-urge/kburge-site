@@ -177,7 +177,10 @@ export default function Home() {
           </p>
           <p>
             Want to demo something, or just say hi? Email me at{" "}
-            <a href="mailto:k@burge.world">k@burge.world</a>. Elsewhere:{" "}
+            <a href="mailto:k@burge.world">k@burge.world</a>.
+          </p>
+          <p>
+            Elsewhere:{" "}
             <a href="https://www.youtube.com/@kburge">YouTube</a>,{" "}
             <a href="https://www.linkedin.com/in/kburge/">LinkedIn</a>,{" "}
             <a href="https://github.com/b-urge">GitHub</a>.
