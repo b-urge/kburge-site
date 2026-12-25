@@ -17,6 +17,10 @@ export type Talk = {
   /** Projects or pieces shown in the talk. Use a project slug when it has a page. */
   featured?: { label: string; slug?: string }[];
   photo?: { src: string; alt: string };
+  /** Recap shown on the talk's own page, one paragraph per entry. Add it any time after the talk. */
+  recap?: string[];
+  /** More photos for the talk page. */
+  gallery?: { src: string; alt: string }[];
   slides?: string;
   video?: string;
   eventUrl?: string;

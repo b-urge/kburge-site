@@ -1,44 +1,159 @@
-import { Spotlight } from "@/components/Spotlight";
-import { WorkIndex } from "@/components/WorkIndex";
+import Link from "next/link";
+import { community, formatTalkDate, talks } from "@/data/entries";
+import { projects, type Project } from "@/data/projects";
+
+type Kind = Project["view"]["kind"];
+
+const groups: { id: string; heading: string; kind: Kind; note?: string }[] = [
+  { id: "courses", heading: "E-learning courses", kind: "course", note: "These have sound, so turn your volume up." },
+  { id: "apps", heading: "Interactive apps", kind: "app" },
+  { id: "videos", heading: "Explainer videos", kind: "video" },
+  { id: "docs", heading: "Technical writing", kind: "document" },
+  { id: "builds", heading: "Hardware & AI builds", kind: "build" },
+];
+
+/** Dated news at the top of the page, newest first. Add a line here when something happens. */
+const news: { date: string; text: React.ReactNode }[] = [
+  {
+    date: "2026-12-05",
+    text: (
+      <>
+        Spoke at Google DevFest: <Link href="/talks/devfest-old-ideas-new-agents">Old Ideas, New Agents</Link>.
+      </>
+    ),
+  },
+  {
+    date: "2026-10-08",
+    text: (
+      <>
+        Gave <Link href="/talks/ai-salon-agents-that-say-no">AI Agents That Say No</Link> at AI Salon Miami.
+      </>
+    ),
+  },
+  {
+    date: "2026-06-25",
+    text: (
+      <>
+        Joined the Women in Tech &amp; Ecosystem Impact panel at <Link href="/talks/startup-ole-women-in-tech">Startup Ol&eacute;</Link>.
+      </>
+    ),
+  },
+];
+
+const short = (iso: string) =>
+  new Date(`${iso}T12:00:00`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+
+function Card({ p }: { p: Project }) {
+  return (
+    <li className="card">
+      <Link href={`/work/${p.slug}`} className="thumb">
+        {p.image ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={p.image} alt="" loading="lazy" />
+        ) : (
+          <span>{p.title}</span>
+        )}
+      </Link>
+      <Link href={`/work/${p.slug}`} className="card-title">
+        {p.title}
+      </Link>
+      <p>{p.summary}</p>
+    </li>
+  );
+}
 
 export default function Home() {
+  const sortedTalks = [...talks].sort((a, b) => b.date.localeCompare(a.date));
+
   return (
     <>
-      <h1 className="hero">
-        I&rsquo;m a builder who makes technical things easier to learn: interactive applications,
-        courses, documentation, and explainer videos.
-      </h1>
-
-      <Spotlight />
-
-      <section id="work" className="howto" aria-labelledby="howto-title">
-        <h2 id="howto-title" className="mono">
-          Browse my work samples below.
-        </h2>
-        <ol>
-          <li>
-            <span className="mono">1</span>
-            <span>Filter by type or focus, or browse everything.</span>
-          </li>
-          <li>
-            <span className="mono">2</span>
-            <span>Click a title to open it.</span>
-          </li>
-          <li>
-            <span className="mono">3</span>
-            <span>Courses have sound, so turn your volume up.</span>
-          </li>
-        </ol>
+      <section className="intro">
+        <p className="hello">
+          I&rsquo;m a builder who makes technical things easier to learn: interactive applications,
+          courses, documentation, and explainer videos.
+        </p>
+        <p className="toc">
+          <b>On this page:</b>{" "}
+          {groups.map((g) => (
+            <span key={g.id}>
+              <a href={`#${g.id}`}>{g.heading}</a> &middot;{" "}
+            </span>
+          ))}
+          <a href="#talks">Talks</a> &middot; <a href="#community">Community</a> &middot;{" "}
+          <a href="#about">About</a>
+        </p>
       </section>
 
-      <WorkIndex />
+      <section className="box news" aria-labelledby="news-title">
+        <h2 id="news-title">What&rsquo;s new</h2>
+        <ul>
+          {news.map((n) => (
+            <li key={n.date}>
+              <span className="date">{short(n.date)}</span> {n.text}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <div id="work" className="sections">
+        {groups.map((g) => {
+          const items = projects.filter((p) => p.view.kind === g.kind);
+          if (items.length === 0) return null;
+          return (
+            <section key={g.id} id={g.id} className="group">
+              <h2>{g.heading}</h2>
+              {g.note && <p className="note">{g.note}</p>}
+              <ul className="cards">
+                {items.map((p) => (
+                  <Card key={p.slug} p={p} />
+                ))}
+              </ul>
+            </section>
+          );
+        })}
+
+        <section id="talks" className="group">
+          <h2>Talks</h2>
+          <p className="note">
+            Want me to speak at your meetup or class? Email{" "}
+            <a href="mailto:k@burge.world">k@burge.world</a>.
+          </p>
+          <ul className="talk-list">
+            {sortedTalks.map((t) => (
+              <li key={t.slug} id={t.slug}>
+                {t.photo && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={t.photo.src} alt={t.photo.alt} className="talk-pic" />
+                )}
+                <span className="date">{formatTalkDate(t.date)}</span>
+                <b>
+                  <Link href={`/talks/${t.slug}`}>{t.title}</Link>
+                </b>
+                <span className="where">
+                  {t.role}, {t.event}
+                </span>
+                <span className="what">{t.summary}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="community" className="group">
+          <h2>Community</h2>
+          <ul className="plain">
+            {community.map((c) => (
+              <li key={c.slug}>
+                <a href={c.href}>{c.title}</a> ({c.context}). {c.summary}
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
 
       <section id="about" className="about" aria-labelledby="about-title">
-        <h2 id="about-title" className="mono">
-          About
-        </h2>
         <div className="about-body">
-          <p className="lead">
+          <h2 id="about-title">About</h2>
+          <p>
             I&rsquo;m a learning developer and technical writer with 10+ years of experience making
             complex technical concepts easier to understand.
           </p>
@@ -58,18 +173,11 @@ export default function Home() {
           </p>
           <p>
             Want to demo something, or just say hi? Email me at{" "}
-            <a href="mailto:k@burge.world">k@burge.world</a>.
+            <a href="mailto:k@burge.world">k@burge.world</a>. Elsewhere:{" "}
+            <a href="https://www.youtube.com/@kburge">YouTube</a>,{" "}
+            <a href="https://www.linkedin.com/in/kburge/">LinkedIn</a>,{" "}
+            <a href="https://github.com/b-urge">GitHub</a>.
           </p>
-          <div className="elsewhere">
-            <span className="mono">Community</span>
-            <a href="https://luma.com/mia-hardware-meetup">Hardware Meetup Miami</a>
-            <a href="https://openmel.dev">Mel ambassador</a>
-          </div>
-          <div className="elsewhere">
-            <span className="mono">Elsewhere</span>
-            <a href="https://github.com/b-urge/Blase-Plaza-Archives">Blase Plaza Archives</a>
-            <a href="https://www.youtube.com/@kburge">YouTube</a>
-          </div>
         </div>
         <figure className="portrait">
           <picture>

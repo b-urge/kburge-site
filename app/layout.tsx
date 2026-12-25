@@ -20,7 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Instrument+Sans:wght@400;500&display=swap"
+          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&display=swap"
         />
       </head>
       <body>
@@ -30,8 +30,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               Katherine Burge
             </Link>
             <nav className="site-nav" aria-label="Main">
-              <Link href="/#work">Work samples</Link>
-              <Link href="/speaking">Speaking</Link>
+              <Link href="/#work">Work</Link>
+              <Link href="/#talks">Talks</Link>
               <Link href="/#about">About</Link>
               <a href="https://www.linkedin.com/in/kburge/">LinkedIn</a>
               <a href="https://github.com/b-urge">GitHub</a>

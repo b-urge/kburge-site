@@ -6,7 +6,7 @@
   --ink-4: #8f8c86;
   --rule: #262624;
   --plate: #191918;
-  --sans: "Instrument Sans", system-ui, sans-serif;
+  --sans: "Times New Roman", Times, Georgia, serif;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
   color-scheme: dark;
 }
@@ -21,14 +21,18 @@ body {
   background: var(--ground);
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 17px;
-  line-height: 1.6;
+  font-size: 19px;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
 
 a {
-  color: var(--ink);
-  text-decoration: none;
+  color: #8cb4ff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+a:visited {
+  color: #c9a2ff;
 }
 a:hover {
   color: #fff;
@@ -495,147 +499,221 @@ button:focus-visible {
   justify-content: center;
 }
 
-/* Spotlight */
-.spotlight {
-  display: grid;
-  grid-template-columns: 160px minmax(0, 1fr);
-  gap: 12px 24px;
-  margin-top: -32px;
+
+/* Old-web home */
+.site-header .name {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
 }
-.spotlight h2 {
-  margin: 0;
-  padding-top: 18px;
-  font-weight: 400;
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 900px;
+  margin-bottom: -48px;
 }
-.spotlight ul {
+.hello {
   margin: 0;
-  padding: 0;
+  font-size: 34px;
+  line-height: 1.2;
+}
+.toc {
+  margin: 0;
+  font-size: 18px;
+}
+.box {
+  border: 1px solid var(--ink-4);
+  padding: 16px 24px 20px;
+  max-width: 900px;
+  margin-bottom: -40px;
+}
+.box h2,
+.group h2,
+.about h2 {
+  margin: 0 0 8px;
+  font-size: 26px;
+  font-weight: 700;
+}
+.news ul,
+.plain {
+  margin: 0;
+  padding-left: 22px;
+}
+.news li,
+.plain li {
+  margin: 4px 0;
+}
+.date {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--ink-3);
+  margin-right: 6px;
+}
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+.group {
+  border-top: 1px solid var(--ink-4);
+  padding-top: 20px;
+}
+.group .note {
+  margin: 0 0 20px;
+  color: var(--ink-3);
+}
+.cards {
   list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0 32px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 36px 28px;
 }
-.spotlight li a {
+.card {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  height: 100%;
-  padding: 16px 0 4px;
-  border-top: 1px solid var(--ink-4);
 }
-.spotlight .spot-title {
-  font-size: 22px;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-}
-.spotlight .spot-summary {
-  font-size: 15px;
+.card .thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  background: var(--plate);
+  border: 1px solid var(--rule);
+  overflow: hidden;
+  text-decoration: none;
   color: var(--ink-3);
+  text-align: center;
+  padding: 0;
 }
-.spotlight li a:hover .spot-summary {
-  color: var(--ink-2);
+.card .thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
-
-.filters + .filters {
-  margin-top: -24px;
+.card .thumb span {
+  padding: 16px;
+  font-size: 22px;
 }
-.filter-label {
-  width: 56px;
-  padding: 12px 0;
+.card .thumb:hover {
+  border-color: #8cb4ff;
 }
-.rows .ext {
-  color: var(--ink-4);
-  font-size: 15px;
+.card-title {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.25;
 }
-.rows .empty {
-  padding: 14px 0;
+.card p {
   margin: 0;
-}
-
-/* Speaking */
-.talks > div {
-  display: flex;
-  flex-direction: column;
-}
-.talk {
-  display: grid;
-  grid-template-columns: 180px minmax(0, 1fr) 260px;
-  gap: 24px;
-  padding: 24px 0 32px;
-  border-bottom: 1px solid var(--rule);
-}
-.talk:first-child {
-  padding-top: 0;
-}
-.talk-when {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.talk-body h3 {
-  margin: 6px 0 10px;
-  font-size: 26px;
-  line-height: 1.2;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-}
-.talk-body p {
-  margin: 0;
-  max-width: 640px;
   font-size: 17px;
   color: var(--ink-2);
 }
-.talk-featured {
-  margin-top: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.talk-featured ul {
+.talk-list {
+  list-style: none;
   margin: 0;
   padding: 0;
-  list-style: none;
-  font-size: 16px;
-  color: var(--ink-2);
-  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  max-width: 900px;
 }
-.talk-featured a {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.talk-photo {
-  margin: 0;
-}
-.talk-photo img {
+.talk-list li {
   display: block;
-  width: 100%;
-  height: auto;
-  filter: grayscale(0.55) brightness(0.9);
 }
-.talks .none {
-  margin: 0;
+.talk-list li > span,
+.talk-list li > b {
+  display: block;
+  margin-bottom: 2px;
+}
+.talk-list li::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+.talk-list b {
+  font-size: 21px;
+}
+.talk-list .where {
+  font-style: italic;
+  color: var(--ink-2);
+}
+.talk-list .what {
+  color: var(--ink-2);
   font-size: 17px;
-  color: var(--ink-3);
 }
-.project-head .summary a {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.talk-pic {
+  width: 220px;
+  height: auto;
+  float: right;
+  margin: 0 0 8px 24px;
+  border: 1px solid var(--rule);
+}
+.about {
+  grid-template-columns: minmax(0, 1fr) 280px;
+  border-top: 1px solid var(--ink-4);
+  padding-top: 20px;
+}
+.about-body {
+  gap: 16px;
+}
+.about-body p {
+  font-size: 19px;
 }
 
 @media (max-width: 900px) {
-  .spotlight {
-    grid-template-columns: minmax(0, 1fr);
-    margin-top: -24px;
+  .hello {
+    font-size: 26px;
   }
-  .spotlight ul {
+  .about {
     grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
   }
-  .talk {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-  }
-  .talk-photo {
+  .talk-pic {
+    float: none;
+    width: 100%;
     max-width: 320px;
+    margin: 0 0 8px;
   }
+  .talk-list li {
+    display: block;
+  }
+  .talk-list li > span,
+  .talk-list li > b {
+    display: block;
+  }
+}
+
+/* Talk page */
+.talk-page {
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.talk-page h1 {
+  margin: 0;
+  font-size: 40px;
+  line-height: 1.15;
+}
+.talk-page h2 {
+  margin: 24px 0 0;
+  font-size: 26px;
+}
+.talk-page p {
+  margin: 0;
+}
+.talk-page .where {
+  font-style: italic;
+  color: var(--ink-2);
+}
+.talk-photo-lg {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  border: 1px solid var(--rule);
 }
