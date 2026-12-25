@@ -64,7 +64,7 @@ export default function Home() {
               <a href={`#${g.id}`}>{g.heading}</a> &middot;{" "}
             </span>
           ))}
-          <a href="#talks">Talks</a> &middot; <a href="#community">Community</a> &middot;{" "}
+          <a href="#talks">Talks and workshops</a> &middot; <a href="#community">Community</a> &middot;{" "}
           <a href="#about">About</a>
         </p>
       </section>
@@ -98,7 +98,7 @@ export default function Home() {
         })}
 
         <section id="talks" className="group">
-          <h2>Talks</h2>
+          <h2>Talks and workshops</h2>
           <p className="note">
             Want me to speak at your meetup or class? Email{" "}
             <a href="mailto:k@burge.world">k@burge.world</a>.
@@ -106,11 +106,7 @@ export default function Home() {
           <ul className="talk-list">
             {sortedTalks.map((t) => (
               <li key={t.slug} id={t.slug}>
-                {t.photo && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={t.photo.src} alt={t.photo.alt} className="talk-pic" />
-                )}
-                <span className="date">{formatTalkDate(t.date)}</span>
+                <span className="date">{t.when ?? formatTalkDate(t.date)}</span>
                 <b>
                   <Link href={`/talks/${t.slug}`}>{t.title}</Link>
                 </b>

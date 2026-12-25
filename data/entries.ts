@@ -11,6 +11,8 @@ export type Talk = {
   event: string;
   /** ISO date, YYYY-MM-DD. Talks after today are listed as upcoming. */
   date: string;
+  /** Optional date text to show instead of the exact date, such as "May 2026" for a multi-week workshop. */
+  when?: string;
   /** Speaker, Panelist, Instructor, Workshop lead. */
   role: string;
   summary: string;
@@ -39,6 +41,33 @@ export const talks: Talk[] = [
       { label: "Clockwork Garden, a three.js piece" },
       { label: "Kafkaesque Plazas, a deck.gl map of Broward strip plazas with Kafka\u2019s code as buildings" },
     ],
+  },
+  {
+    slug: "ai-salon-agents-that-say-no",
+    title: "AI Agents That Say No",
+    event: "AI Salon Miami",
+    date: "2026-10-08",
+    role: "Speaker",
+    summary:
+      "A 30-minute talk with live demos of agents that refuse: budgets, tool gates, confirmation steps, replay, and revalidation.",
+  },
+  {
+    slug: "startup-ole-women-in-tech",
+    title: "Women in Tech & Ecosystem Impact",
+    event: "Startup Ol\u00e9",
+    date: "2026-06-25",
+    role: "Panelist",
+    summary: "A panel on women in tech and their impact on the startup ecosystem.",
+  },
+  {
+    slug: "deepstation-vibe-code-zero-to-launch",
+    title: "DeepStation Vibe Code: Zero to Launch",
+    event: "DeepStation",
+    date: "2026-05-30",
+    when: "May 2026",
+    role: "Instructor, four-week workshop",
+    summary:
+      "A four-week workshop taking students from zero to a deployed, paid web app built with AI coding assistants. I taught the Stripe integration, wrote the facilitation runbook and setup guides, and supported students in person and online.",
   },
 ];
 

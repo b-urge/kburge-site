@@ -37,7 +37,7 @@ export default async function TalkPage({ params }: Props) {
         <Link href="/#talks">&larr; All talks</Link>
       </p>
       <p className="date">
-        {formatTalkDate(talk.date)}
+        {talk.when ?? formatTalkDate(talk.date)}
         {upcoming ? " (upcoming)" : ""}
       </p>
       <h1>{talk.title}</h1>
