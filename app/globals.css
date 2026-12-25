@@ -27,12 +27,12 @@ body {
 }
 
 a {
-  color: #39ff14;
+  color: #86e07a;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 a:visited {
-  color: #2fcf12;
+  color: #64b85a;
 }
 a:hover {
   color: #fff;
@@ -79,7 +79,7 @@ button:focus-visible {
   gap: 8px 28px;
 }
 .site-nav a {
-  color: #39ff14;
+  color: #86e07a;
 }
 .site-nav a[aria-current="page"],
 .site-nav a:hover {
@@ -601,7 +601,7 @@ button:focus-visible {
   font-size: 22px;
 }
 .card .thumb:hover {
-  border-color: #39ff14;
+  border-color: #86e07a;
 }
 .card-title {
   font-size: 21px;
