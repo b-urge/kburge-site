@@ -107,7 +107,8 @@ export default async function ProjectPage({ params }: Props) {
   const index = projects.findIndex((p) => p.slug === slug);
   if (index === -1) notFound();
   const project = projects[index];
-  const next = projects[(index + 1) % projects.length];
+  const pages = projects.filter((p) => p.view.kind !== "build");
+  const next = pages[(pages.findIndex((p) => p.slug === slug) + 1) % pages.length];
   const { view } = project;
   const facts = (
     [
@@ -150,6 +151,27 @@ export default async function ProjectPage({ params }: Props) {
               <dt className="mono">Code</dt>
               <dd>
                 <a href={view.repo}>GitHub ↗</a>
+              </dd>
+            </div>
+          )}
+          {view.kind === "build" && view.live && (
+            <div>
+              <dt className="mono">Live</dt>
+              <dd>
+                <a href={view.live}>{view.live.replace(/^https?:\/\//, "")} ↗</a>
+              </dd>
+            </div>
+          )}
+          {project.shownAt && project.shownAt.length > 0 && (
+            <div>
+              <dt className="mono">Shown at</dt>
+              <dd>
+                {project.shownAt.map((s, i) => (
+                  <span key={s.label}>
+                    {s.href ? <Link href={s.href}>{s.label}</Link> : s.label}
+                    {i < project.shownAt!.length - 1 ? "; " : ""}
+                  </span>
+                ))}
               </dd>
             </div>
           )}

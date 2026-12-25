@@ -6,7 +6,7 @@
   --ink-4: #8f8c86;
   --rule: #262624;
   --plate: #191918;
-  --sans: "Instrument Sans", system-ui, sans-serif;
+  --sans: "Times New Roman", Times, Georgia, serif;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
   color-scheme: dark;
 }
@@ -21,14 +21,18 @@ body {
   background: var(--ground);
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 17px;
-  line-height: 1.6;
+  font-size: 19px;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
 
 a {
-  color: var(--ink);
-  text-decoration: none;
+  color: #86e07a;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+a:visited {
+  color: #64b85a;
 }
 a:hover {
   color: #fff;
@@ -75,7 +79,7 @@ button:focus-visible {
   gap: 8px 28px;
 }
 .site-nav a {
-  color: var(--ink-3);
+  color: #86e07a;
 }
 .site-nav a[aria-current="page"],
 .site-nav a:hover {
@@ -493,4 +497,273 @@ button:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+
+/* Old-web home */
+.site-header .name {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+}
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 900px;
+  margin-bottom: -48px;
+}
+.hello {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.2;
+}
+.toc {
+  margin: 0;
+  font-size: 18px;
+}
+.box {
+  border: 1px solid var(--ink-4);
+  padding: 16px 24px 20px;
+  max-width: 900px;
+  margin-bottom: -40px;
+}
+.box h2,
+.group h2,
+.about h2 {
+  margin: 0 0 8px;
+  font-size: 26px;
+  font-weight: 700;
+}
+.news ul,
+.plain {
+  margin: 0;
+  padding-left: 22px;
+}
+.news li,
+.plain li {
+  margin: 4px 0;
+}
+.date {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--ink-3);
+  margin-right: 6px;
+}
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+.group {
+  border-top: 1px solid var(--ink-4);
+  padding-top: 20px;
+}
+.group .note {
+  margin: 0 0 20px;
+  color: var(--ink-3);
+}
+.cards {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 36px 28px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.card .thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--ink-3);
+  text-align: center;
+  padding: 0;
+}
+.card .thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+.card .thumb span {
+  padding: 16px;
+  font-size: 22px;
+}
+.card .thumb:hover img {
+  outline: 2px solid #86e07a;
+  outline-offset: -2px;
+}
+.card-title {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.card p {
+  margin: 0;
+  font-size: 17px;
+  color: var(--ink-2);
+}
+.talk-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  max-width: 900px;
+}
+.talk-list li {
+  display: block;
+}
+.talk-list li > span,
+.talk-list li > b {
+  display: block;
+  margin-bottom: 2px;
+}
+.talk-list li::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+.talk-list b {
+  font-size: 21px;
+}
+.talk-list .where {
+  font-style: italic;
+  color: var(--ink-2);
+}
+.talk-list .what {
+  color: var(--ink-2);
+  font-size: 17px;
+}
+.talk-pic {
+  width: 220px;
+  height: auto;
+  float: right;
+  margin: 0 0 8px 24px;
+  border: 1px solid var(--rule);
+}
+.about {
+  grid-template-columns: minmax(0, 1fr) 280px;
+  border-top: 1px solid var(--ink-4);
+  padding-top: 20px;
+}
+.about-body {
+  gap: 16px;
+}
+.about-body p {
+  font-size: 19px;
+}
+
+@media (max-width: 900px) {
+  .hello {
+    font-size: 26px;
+  }
+  .about {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .talk-pic {
+    float: none;
+    width: 100%;
+    max-width: 320px;
+    margin: 0 0 8px;
+  }
+  .talk-list li {
+    display: block;
+  }
+  .talk-list li > span,
+  .talk-list li > b {
+    display: block;
+  }
+}
+
+/* Talk page */
+.talk-page {
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.talk-page h1 {
+  margin: 0;
+  font-size: 40px;
+  line-height: 1.15;
+}
+.talk-page h2 {
+  margin: 24px 0 0;
+  font-size: 26px;
+}
+.talk-page p {
+  margin: 0;
+}
+.talk-page .where {
+  font-style: italic;
+  color: var(--ink-2);
+}
+.talk-photo-lg {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  border: 1px solid var(--rule);
+}
+
+/* No underlines on links; underline only on hover so they still read as links. */
+a,
+a:visited,
+.about-body a,
+.prose a,
+.talk-featured a,
+.project-head .summary a {
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Top of the home page: text left, portrait right */
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 48px;
+  align-items: center;
+  margin-bottom: -40px;
+}
+.top-text {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.top .intro,
+.top .box {
+  margin-bottom: 0;
+}
+.top-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.about {
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: -40px;
+}
+@media (max-width: 900px) {
+  .top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .top-portrait {
+    order: -1;
+    max-width: 220px;
+  }
 }

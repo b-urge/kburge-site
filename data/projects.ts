@@ -22,13 +22,15 @@ export type Project = {
   sections?: Record<string, string[]>;
   /** Lead image in /public/images, if there is one. */
   image?: string;
+  /** Talks, hackathons, or events where this project was shown. */
+  shownAt?: { label: string; href?: string }[];
   /** How the work is viewed, which decides the project page's main block. */
   view:
     | { kind: "course"; url: string }
     | { kind: "video"; youtubeId: string }
     | { kind: "document"; driveId: string }
     | { kind: "app"; url: string }
-    | { kind: "build"; repo: string; youtubeId?: string };
+    | { kind: "build"; repo: string; youtubeId?: string; live?: string };
 };
 
 export const disciplines: Discipline[] = [
@@ -208,6 +210,20 @@ export const projects: Project[] = [
     tools: ["ESP32-CAM", "Raspberry Pi", "Gemini Vision", "Google ADK"],
     image: "https://i.ytimg.com/vi/oZljbCxnYxU/hqdefault.jpg",
     view: { kind: "build", repo: "https://github.com/b-urge/freshfridge", youtubeId: "oZljbCxnYxU" },
+  },
+  {
+    slug: "blase-plaza-archives",
+    title: "Blasé Plaza Archives",
+    discipline: "Hardware & AI",
+    context: "Fort Lauderdale strip plaza archive",
+    summary:
+      "A public archive of Fort Lauderdale strip plazas, built from city permit, tax roll, and zoning data, synced nightly, with AI-drafted survey reports reviewed by hand.",
+    tools: ["TypeScript", "Postgres", "React", "Leaflet", "Claude"],
+    view: {
+      kind: "build",
+      repo: "https://github.com/b-urge/Blase-Plaza-Archives",
+      live: "https://blaseplazas.com",
+    },
   },
   {
     slug: "joulehound",
