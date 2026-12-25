@@ -52,6 +52,8 @@ export default function Home() {
 
   return (
     <>
+      <div className="top">
+        <div className="top-text">
       <section className="intro">
         <p className="hello">
           I&rsquo;m a builder who makes technical things easier to learn: interactive applications,
@@ -79,6 +81,15 @@ export default function Home() {
           ))}
         </ul>
       </section>
+        </div>
+        <figure className="portrait top-portrait">
+          <picture>
+            <source srcSet="/images/portrait-still.jpg" media="(prefers-reduced-motion: reduce)" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/portrait.webp" alt="Engraved portrait of Katherine Burge" width={400} height={400} />
+          </picture>
+        </figure>
+      </div>
 
       <div id="work" className="sections">
         {groups.map((g) => {
@@ -174,13 +185,6 @@ export default function Home() {
             <a href="https://github.com/b-urge">GitHub</a>.
           </p>
         </div>
-        <figure className="portrait">
-          <picture>
-            <source srcSet="/images/portrait-still.jpg" media="(prefers-reduced-motion: reduce)" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/portrait.webp" alt="Engraved portrait of Katherine Burge" width={400} height={400} />
-          </picture>
-        </figure>
       </section>
     </>
   );

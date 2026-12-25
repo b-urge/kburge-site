@@ -731,3 +731,39 @@ a:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* Top of the home page: text left, portrait right */
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 48px;
+  align-items: center;
+  margin-bottom: -40px;
+}
+.top-text {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.top .intro,
+.top .box {
+  margin-bottom: 0;
+}
+.top-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.about {
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: -40px;
+}
+@media (max-width: 900px) {
+  .top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .top-portrait {
+    order: -1;
+    max-width: 220px;
+  }
+}
