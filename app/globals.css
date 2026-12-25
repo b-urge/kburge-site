@@ -717,3 +717,17 @@ button:focus-visible {
   height: auto;
   border: 1px solid var(--rule);
 }
+
+/* No underlines on links; underline only on hover so they still read as links. */
+a,
+a:visited,
+.about-body a,
+.prose a,
+.talk-featured a,
+.project-head .summary a {
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
