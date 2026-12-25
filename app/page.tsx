@@ -168,7 +168,7 @@ export default function Home() {
             technologies, and documenting what I learn along the way.
           </p>
           <p>
-            I&rsquo;m currently open to roles in enablement, developer education, and technical
+            My work focuses on enablement, developer education, and technical
             writing.
           </p>
           <p>
