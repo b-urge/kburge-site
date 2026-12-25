@@ -88,11 +88,25 @@ export default function Home() {
             <section key={g.id} id={g.id} className="group">
               <h2>{g.heading}</h2>
               {g.note && <p className="note">{g.note}</p>}
-              <ul className="cards">
-                {items.map((p) => (
-                  <Card key={p.slug} p={p} />
-                ))}
-              </ul>
+              {g.kind === "build" ? (
+                <ul className="talk-list">
+                  {items.map((p) => (
+                    <li key={p.slug}>
+                      <b>
+                        <a href={p.view.kind === "build" ? p.view.repo : "#"}>{p.title}</a>
+                      </b>
+                      <span className="where">{p.context}</span>
+                      <span className="what">{p.summary}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <ul className="cards">
+                  {items.map((p) => (
+                    <Card key={p.slug} p={p} />
+                  ))}
+                </ul>
+              )}
             </section>
           );
         })}
