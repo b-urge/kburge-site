@@ -40,15 +40,6 @@ export const talks: Talk[] = [
       { label: "Kafkaesque Plazas, a deck.gl map of Broward strip plazas with Kafka\u2019s code as buildings" },
     ],
   },
-  {
-    slug: "vibe-code-zero-to-launch",
-    title: "Vibe Code: Zero to Launch",
-    event: "DeepStation",
-    date: "2026-05-30",
-    role: "Instructor",
-    summary:
-      "A four-week course taking students from zero to a deployed, paid web app built with AI coding assistants. I taught the Stripe integration, wrote the facilitation runbook and setup guides, and supported students in person and online.",
-  },
 ];
 
 export type CommunityEntry = {

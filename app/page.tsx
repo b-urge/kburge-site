@@ -9,7 +9,7 @@ const groups: { id: string; heading: string; kind: Kind; note?: string }[] = [
   { id: "apps", heading: "Interactive apps", kind: "app" },
   { id: "videos", heading: "Explainer videos", kind: "video" },
   { id: "docs", heading: "Technical writing", kind: "document" },
-  { id: "builds", heading: "Hardware & AI builds", kind: "build" },
+  { id: "builds", heading: "Recent builds", kind: "build", note: "These open on GitHub." },
 ];
 
 /** Dated news at the top of the page, newest first. Add a line here when something happens. */
@@ -28,9 +28,10 @@ const short = (iso: string) =>
   new Date(`${iso}T12:00:00`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 
 function Card({ p }: { p: Project }) {
+  const href = p.view.kind === "build" ? p.view.repo : `/work/${p.slug}`;
   return (
     <li className="card">
-      <Link href={`/work/${p.slug}`} className="thumb">
+      <Link href={href} className="thumb">
         {p.image ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={p.image} alt="" loading="lazy" />
@@ -38,7 +39,7 @@ function Card({ p }: { p: Project }) {
           <span>{p.title}</span>
         )}
       </Link>
-      <Link href={`/work/${p.slug}`} className="card-title">
+      <Link href={href} className="card-title">
         {p.title}
       </Link>
       <p>{p.summary}</p>

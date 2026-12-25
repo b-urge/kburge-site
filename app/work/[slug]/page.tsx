@@ -107,7 +107,8 @@ export default async function ProjectPage({ params }: Props) {
   const index = projects.findIndex((p) => p.slug === slug);
   if (index === -1) notFound();
   const project = projects[index];
-  const next = projects[(index + 1) % projects.length];
+  const pages = projects.filter((p) => p.view.kind !== "build");
+  const next = pages[(pages.findIndex((p) => p.slug === slug) + 1) % pages.length];
   const { view } = project;
   const facts = (
     [
